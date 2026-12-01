@@ -577,6 +577,8 @@ button:focus-visible {
 .modal-backdrop {
   position: fixed;
   inset: 0;
+  /* 실제 휴대폰은 주소창·아래 막대가 보일 때 fixed 바닥이 막대 뒤로 숨어 창 아래가 잘렸다 — 잰 높이(--app-h)로 맞춘다 */
+  height: var(--app-h, 100dvh);
   background: rgba(20, 14, 8, 0.45);
   display: flex;
   align-items: flex-end;
@@ -588,7 +590,8 @@ button:focus-visible {
 .dialog {
   width: 100%;
   max-width: 520px;
-  max-height: 88vh;
+  /* vh는 막대가 숨었을 때의 큰 높이라 실제 휴대폰에선 창이 화면보다 커졌다 — 받침(창 뒤 어두운 판) 높이를 넘지 않게 */
+  max-height: min(88vh, 100%);
   overflow-y: auto;
   background: var(--panel);
   border: 3px solid var(--panel-edge);
