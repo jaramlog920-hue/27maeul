@@ -135,6 +135,21 @@ body,
   min-height: 100%;
   height: 100%;
 }
+/* 막대에 가리는 휴대폰에서만 (main.tsx setAppHeight): 게임 전체를 막대 사이 상자에 담는다.
+   contain: layout이 안쪽 position: fixed 창·장면의 기준을 이 상자로 바꿔, 창마다 따로 고치지 않아도 된다 */
+html.bar-fix { background: var(--bg); }
+html.bar-fix #root {
+  position: fixed;
+  top: var(--bar-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--app-h, 100%);
+  min-height: 0;
+  overflow-y: auto;
+  contain: layout;
+}
+html.bar-fix .toast-over-modal { top: calc(12px + var(--bar-top, 0px)); }
+html.bar-fix body:has(.play.focus) .toast-over-modal { top: calc(76px + var(--bar-top, 0px)); }
 
 body {
   background: var(--bg);

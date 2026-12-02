@@ -6,6 +6,7 @@ import { expect, it } from 'vitest'
 it('옷장 창에는 화면 높이 제한과 세로 스크롤이 있다', () => {
   const css = readFileSync(resolve('src/app/parts.css'), 'utf8')
   const rule = /\.dialog\.creator\.wardrobe\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
-  expect(rule).toMatch(/max-height:\s*88dvh/)
+  // 2026-12-01: 실제 휴대폰에서 받침(창 뒤 판) 높이를 넘지 않도록 min(88vh, 100%)로 바꿨다
+  expect(rule).toMatch(/max-height:\s*min\(88vh,\s*100%\)/)
   expect(rule).toMatch(/overflow-y:\s*auto/)
 })
