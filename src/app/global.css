@@ -822,10 +822,17 @@ button:focus-visible {
 }
 .settings-options {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) 1.6fr;
+  /* minmax(0, …): 글자 폭이 칸을 밀어 넓히지 않게 — 폭이 좁은 휴대폰에서 배경음악 "음소거"가 창 밖으로 밀려났다 (2026-12-03) */
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr);
   gap: 6px;
 }
-.settings-options button { padding: 6px 0; }
+/* 아주 좁으면 낱말 중간이라도 줄을 바꿔 칸 밖으로 넘치지 않게 */
+.settings-options button { padding: 6px 0; overflow-wrap: anywhere; }
+/* 설정 창 단추의 좌우 여백 12px가 위 줄을 덮어써서 좁은 칸의 글자 자리를 먹었다 */
+.dialog.settings .settings-options button { padding: 6px 2px; }
+@media (max-width: 400px) {
+  .dialog.settings .settings-options button { font-size: 13px; }
+}
 .settings-row {
   display: flex;
   align-items: center;

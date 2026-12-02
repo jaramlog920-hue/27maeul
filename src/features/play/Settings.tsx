@@ -155,8 +155,26 @@ function VersionLines() {
       <p className="hint">현재 버전 {__APP_VERSION__}</p>
       <p className="hint">최신 버전 {latest === undefined ? '확인하는 중…' : latest ?? '확인할 수 없어요'}</p>
       {latest && <p className="hint"><b>{same ? '최신 버전이에요.' : '업데이트 받기를 눌러 주세요.'}</b></p>}
+      <ScreenLine />
     </div>
   )
+}
+
+/** 화면 치수 한 줄 (2026-12-03): 설치한 앱에서 위아래가 시스템 막대에 가리는 문제를 휴대폰 숫자로 확인하려고 둔다 */
+function ScreenLine() {
+  const [line, setLine] = useState('')
+  useEffect(() => {
+    if (typeof window === 'undefined' || !document.body) return
+    const probe = document.createElement('div')
+    probe.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)'
+    document.body.appendChild(probe)
+    const cs = getComputedStyle(probe)
+    const mode = window.matchMedia?.('(display-mode: standalone)').matches ? '앱' : '브라우저'
+    const vv = window.visualViewport
+    setLine(`${mode} · 창 ${window.innerWidth}×${window.innerHeight} · 보임 ${vv ? Math.round(vv.height) : '-'} · 화면 ${screen.height}/${screen.availHeight} · 막대 ${parseFloat(cs.paddingTop) || 0}/${parseFloat(cs.paddingBottom) || 0} · 배율 ${window.devicePixelRatio}`)
+    probe.remove()
+  }, [])
+  return line ? <p className="hint">{line}</p> : null
 }
 
 /** 내보내기·가져오기 (2026-10-14 사용자): 지금 저장을 파일로 받고, 받은 파일을 새 칸으로 들인다 */
