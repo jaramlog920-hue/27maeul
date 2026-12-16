@@ -67,6 +67,25 @@ describe('필사 화면 — 휴대폰 키보드 맞춤', () => {
     expect(work).not.toContainElement(screen.getByRole('region', { name: '필사 길잡이' }))
   })
 
+  it('막대 자리를 비운 홈 화면 앱에선 게임 상자가 내려온 만큼 빼서 입력칸이 키보드 뒤로 숨지 않는다', () => {
+    const html = document.documentElement
+    html.classList.add('bar-fix')
+    html.style.setProperty('--bar-top', '40px')
+    try {
+      openWrite(writing)
+      const el = dialog()
+      act(() => box().focus())
+      keyboard(500)
+      // 보이는 자리 0~500 중 위 40은 상태 막대 — 게임 상자 기준 0~460
+      expect(el.style.getPropertyValue('--vvh')).toBe('460px')
+      expect(el.style.getPropertyValue('--vvtop')).toBe('0px')
+      expect(el.style.getPropertyValue('--kb-lines')).toBe('2')
+    } finally {
+      html.classList.remove('bar-fix')
+      html.style.removeProperty('--bar-top')
+    }
+  })
+
   it('키보드가 내려가거나 입력칸을 떠나면 원래 화면으로 돌아온다', () => {
     openWrite(writing)
     const el = dialog()

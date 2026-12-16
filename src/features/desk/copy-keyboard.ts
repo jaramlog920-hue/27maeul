@@ -57,9 +57,16 @@ export function useKeyboardFit(
       base = Math.max(base, vv.height)
       const kb = document.activeElement === el && vv.height < base - KB_MIN_DROP
       if (kb) {
+        // 막대 자리를 비운 홈 화면 앱(html.bar-fix)은 게임 상자가 --bar-top만큼 내려와 있다 — 보이는 자리를 그 상자 기준으로 바꾼다
+        // (2026-12-16 사용자 갤럭시: 그대로 쓰면 입력칸 아래가 막대 높이만큼 키보드 뒤로 숨었다)
+        const html = document.documentElement
+        const barTop = html.classList.contains('bar-fix') ? parseFloat(html.style.getPropertyValue('--bar-top')) || 0 : 0
+        const top = Math.max(vv.offsetTop, barTop)
         // 소수점 흔들림으로 칸이 들썩이지 않게 정수로
-        screen.style.setProperty('--vvh', `${Math.round(vv.height)}px`)
-        screen.style.setProperty('--vvtop', `${Math.round(vv.offsetTop)}px`)
+        screen.style.setProperty('--vvh', `${Math.round(vv.offsetTop + vv.height - top)}px`)
+        screen.style.setProperty('--vvtop', `${Math.round(top - barTop)}px`)
+        // 입력칸은 줄이 반쯤 잘리지 않게 줄 수로 — 낮은 화면은 두 줄
+        screen.style.setProperty('--kb-lines', vv.height - barTop >= 480 ? '3' : '2')
       }
       if (kb === open) return
       open = kb
@@ -68,6 +75,7 @@ export function useKeyboardFit(
       else {
         screen.style.removeProperty('--vvh')
         screen.style.removeProperty('--vvtop')
+        screen.style.removeProperty('--kb-lines')
       }
     }
     /** 키보드가 다 올라온 뒤 한 번 더 맞추고, 브라우저가 내려 둔 스크롤을 본문 쪽으로 되돌린다 */
@@ -116,6 +124,7 @@ export function useKeyboardFit(
       screen.classList.remove(KB_CLASS)
       screen.style.removeProperty('--vvh')
       screen.style.removeProperty('--vvtop')
+      screen.style.removeProperty('--kb-lines')
     }
   }, [input, work, verse])
 
